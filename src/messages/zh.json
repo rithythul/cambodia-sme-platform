@@ -88,5 +88,17 @@
     "conversionRatio": "转化率",
     "wastePercent": "废料比例",
     "notes": "备注"
+  },
+  "contacts": {
+    "title": "联系人",
+    "newContact": "新联系人",
+    "name": "姓名",
+    "phone": "电话",
+    "type": "类型",
+    "supplier": "供应商",
+    "buyer": "买家",
+    "both": "两者",
+    "paymentTerms": "付款条件",
+    "notes": "备注"
   }
 }

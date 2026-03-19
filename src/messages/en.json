@@ -88,5 +88,17 @@
     "conversionRatio": "Conversion Ratio",
     "wastePercent": "Waste %",
     "notes": "Notes"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "newContact": "New Contact",
+    "name": "Name",
+    "phone": "Phone",
+    "type": "Type",
+    "supplier": "Supplier",
+    "buyer": "Buyer",
+    "both": "Both",
+    "paymentTerms": "Payment Terms",
+    "notes": "Notes"
   }
 }
