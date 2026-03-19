@@ -100,5 +100,22 @@
     "both": "Both",
     "paymentTerms": "Payment Terms",
     "notes": "Notes"
+  },
+  "orders": {
+    "title": "Orders",
+    "newOrder": "New Order",
+    "purchase": "Purchase",
+    "sales": "Sales",
+    "items": "Items",
+    "description": "Description",
+    "quantity": "Qty",
+    "unitPrice": "Unit Price",
+    "total": "Total",
+    "status": "Status",
+    "draft": "Draft",
+    "confirmed": "Confirmed",
+    "fulfilled": "Fulfilled",
+    "cancelled": "Cancelled",
+    "addItem": "Add Item"
   }
 }

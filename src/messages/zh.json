@@ -100,5 +100,22 @@
     "both": "两者",
     "paymentTerms": "付款条件",
     "notes": "备注"
+  },
+  "orders": {
+    "title": "订单",
+    "newOrder": "新订单",
+    "purchase": "采购",
+    "sales": "销售",
+    "items": "项目",
+    "description": "描述",
+    "quantity": "数量",
+    "unitPrice": "单价",
+    "total": "总计",
+    "status": "状态",
+    "draft": "草稿",
+    "confirmed": "已确认",
+    "fulfilled": "已完成",
+    "cancelled": "已取消",
+    "addItem": "添加项目"
   }
 }

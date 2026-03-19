@@ -100,5 +100,22 @@
     "both": "ទាំងពីរ",
     "paymentTerms": "លក្ខខណ្ឌបង់ប្រាក់",
     "notes": "កំណត់ចំណាំ"
+  },
+  "orders": {
+    "title": "បញ្ជាទិញ",
+    "newOrder": "បញ្ជាទិញថ្មី",
+    "purchase": "ទិញ",
+    "sales": "លក់",
+    "items": "មុខទំនិញ",
+    "description": "ការពិពណ៌នា",
+    "quantity": "ចំនួន",
+    "unitPrice": "តម្លៃឯកតា",
+    "total": "សរុប",
+    "status": "ស្ថានភាព",
+    "draft": "ព្រាង",
+    "confirmed": "បានបញ្ជាក់",
+    "fulfilled": "បានបំពេញ",
+    "cancelled": "បានលុបចោល",
+    "addItem": "បន្ថែមមុខទំនិញ"
   }
 }
