@@ -43,5 +43,50 @@
     "reports": "Need 1 month of data for your first report. Keep logging!",
     "loanScore": "Log 3 months of transactions to see your loan readiness score.",
     "community": "Be the first to share a tip!"
+  },
+  "business": {
+    "title": "Business",
+    "transactions": "Transactions",
+    "inventory": "Inventory",
+    "processing": "Processing"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "new": "New Transaction",
+    "income": "Income",
+    "expense": "Expense",
+    "amount": "Amount",
+    "currency": "Currency",
+    "category": "Category",
+    "description": "Description",
+    "date": "Date",
+    "contact": "Contact",
+    "noTransactions": "No transactions yet",
+    "pnl": "Profit & Loss",
+    "totalIncome": "Total Income",
+    "totalExpense": "Total Expenses",
+    "netProfit": "Net Profit"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "newProduct": "New Product",
+    "name": "Product Name",
+    "type": "Type",
+    "rawMaterial": "Raw Material",
+    "finishedGood": "Finished Good",
+    "unit": "Unit",
+    "currentStock": "Current Stock",
+    "reorderLevel": "Reorder Level",
+    "lowStock": "Low Stock"
+  },
+  "processing": {
+    "title": "Processing",
+    "newBatch": "New Batch",
+    "batchName": "Batch Name",
+    "inputs": "Inputs",
+    "outputs": "Outputs",
+    "conversionRatio": "Conversion Ratio",
+    "wastePercent": "Waste %",
+    "notes": "Notes"
   }
 }

@@ -43,5 +43,50 @@
     "reports": "需要1个月的数据才能生成第一份报告。继续记录！",
     "loanScore": "记录3个月的交易即可查看您的贷款准备分数。",
     "community": "成为第一个分享建议的人！"
+  },
+  "business": {
+    "title": "业务",
+    "transactions": "交易",
+    "inventory": "库存",
+    "processing": "加工"
+  },
+  "transactions": {
+    "title": "交易",
+    "new": "新交易",
+    "income": "收入",
+    "expense": "支出",
+    "amount": "金额",
+    "currency": "货币",
+    "category": "类别",
+    "description": "描述",
+    "date": "日期",
+    "contact": "联系人",
+    "noTransactions": "暂无交易",
+    "pnl": "损益",
+    "totalIncome": "总收入",
+    "totalExpense": "总支出",
+    "netProfit": "净利润"
+  },
+  "inventory": {
+    "title": "库存",
+    "newProduct": "新产品",
+    "name": "产品名称",
+    "type": "类型",
+    "rawMaterial": "原材料",
+    "finishedGood": "成品",
+    "unit": "单位",
+    "currentStock": "当前库存",
+    "reorderLevel": "补货水平",
+    "lowStock": "库存不足"
+  },
+  "processing": {
+    "title": "加工",
+    "newBatch": "新批次",
+    "batchName": "批次名称",
+    "inputs": "投入",
+    "outputs": "产出",
+    "conversionRatio": "转化率",
+    "wastePercent": "废料比例",
+    "notes": "备注"
   }
 }
