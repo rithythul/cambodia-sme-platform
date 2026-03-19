@@ -1,0 +1,398 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Currency {
+  USD
+  KHR
+}
+
+enum Locale {
+  en
+  km
+  zh
+}
+
+enum UserRole {
+  OWNER
+  STAFF
+  ACCOUNTANT
+}
+
+enum OrgIndustry {
+  RICE_MILLING
+  CASSAVA_PROCESSING
+  CASHEW_PROCESSING
+  RUBBER_PROCESSING
+  PEPPER_PROCESSING
+  FISH_PROCESSING
+  GARMENT
+  RETAIL
+  FOOD_BEVERAGE
+  SERVICES
+  OTHER
+}
+
+enum SubscriptionTier {
+  FREE
+  PREMIUM
+}
+
+model Organization {
+  id            String          @id @default(cuid())
+  name          String
+  industry      OrgIndustry
+  baseCurrency  Currency        @default(USD)
+  locale        Locale          @default(km)
+  tier          SubscriptionTier @default(FREE)
+  region        String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  users         User[]
+  transactions  Transaction[]
+  products      Product[]
+  contacts      Contact[]
+  orders        Order[]
+  invoices      Invoice[]
+  categories    Category[]
+  accounts      Account[]
+  stockMovements StockMovement[]
+  processingBatches ProcessingBatch[]
+  financialReports FinancialReport[]
+  loanScores    LoanReadinessScore[]
+  chatHistories ChatHistory[]
+  insights      Insight[]
+  communityPosts CommunityPost[]
+  streaks       Streak[]
+
+  @@map("organizations")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  phone         String?   @unique
+  email         String?   @unique
+  name          String
+  role          UserRole  @default(OWNER)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  chatHistories ChatHistory[]
+  streaks       Streak[]
+
+  @@map("users")
+}
+
+model Account {
+  id            String    @id @default(cuid())
+  name          String
+  type          String
+  currency      Currency
+  balanceCents  Int       @default(0)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+
+  transactions  Transaction[]
+
+  @@map("accounts")
+}
+
+model Category {
+  id            String    @id @default(cuid())
+  name          String
+  type          String
+  isSystem      Boolean   @default(false)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+
+  transactions  Transaction[]
+
+  @@map("categories")
+}
+
+model Transaction {
+  id            String    @id @default(cuid())
+  type          String
+  amountCents   Int
+  currency      Currency
+  exchangeRate  Float?
+  description   String?
+  receiptUrl    String?
+  date          DateTime  @default(now())
+  categoryId    String?
+  category      Category? @relation(fields: [categoryId], references: [id])
+  accountId     String?
+  account       Account?  @relation(fields: [accountId], references: [id])
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  stockMovements StockMovement[]
+  orderItems    OrderItem[]
+
+  @@index([orgId, date])
+  @@map("transactions")
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  type          String
+  unit          String
+  currentStock  Int       @default(0)
+  reorderLevel  Int?
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+
+  stockMovements   StockMovement[]
+  batchInputs      BatchInput[]
+  batchOutputs     BatchOutput[]
+
+  @@map("products")
+}
+
+model StockMovement {
+  id            String    @id @default(cuid())
+  type          String
+  quantity      Int
+  productId     String
+  product       Product   @relation(fields: [productId], references: [id])
+  transactionId String?
+  transaction   Transaction? @relation(fields: [transactionId], references: [id])
+  batchId       String?
+  batch         ProcessingBatch? @relation(fields: [batchId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@index([orgId, createdAt])
+  @@map("stock_movements")
+}
+
+model ProcessingBatch {
+  id              String    @id @default(cuid())
+  name            String?
+  date            DateTime  @default(now())
+  conversionRatio Float?
+  wastePercent    Float?
+  notes           String?
+  orgId           String
+  org             Organization @relation(fields: [orgId], references: [id])
+  createdAt       DateTime  @default(now())
+
+  inputs          BatchInput[]
+  outputs         BatchOutput[]
+  stockMovements  StockMovement[]
+
+  @@map("processing_batches")
+}
+
+model BatchInput {
+  id        String @id @default(cuid())
+  quantity  Int
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  batchId   String
+  batch     ProcessingBatch @relation(fields: [batchId], references: [id])
+
+  @@map("batch_inputs")
+}
+
+model BatchOutput {
+  id        String @id @default(cuid())
+  quantity  Int
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  batchId   String
+  batch     ProcessingBatch @relation(fields: [batchId], references: [id])
+
+  @@map("batch_outputs")
+}
+
+model Contact {
+  id            String    @id @default(cuid())
+  name          String
+  phone         String?
+  type          String
+  paymentTerms  String?
+  notes         String?
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+
+  transactions  Transaction[]
+  orders        Order[]
+  invoices      Invoice[]
+
+  @@map("contacts")
+}
+
+model Order {
+  id            String    @id @default(cuid())
+  type          String
+  status        String    @default("draft")
+  totalCents    Int       @default(0)
+  currency      Currency
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  items         OrderItem[]
+  invoices      Invoice[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id            String    @id @default(cuid())
+  description   String
+  quantity      Int
+  unitPriceCents Int
+  orderId       String
+  order         Order     @relation(fields: [orderId], references: [id])
+  transactionId String?
+  transaction   Transaction? @relation(fields: [transactionId], references: [id])
+
+  @@map("order_items")
+}
+
+model Invoice {
+  id            String    @id @default(cuid())
+  status        String    @default("draft")
+  totalCents    Int
+  currency      Currency
+  dueDate       DateTime?
+  pdfUrl        String?
+  contactId     String?
+  contact       Contact?  @relation(fields: [contactId], references: [id])
+  orderId       String?
+  order         Order?    @relation(fields: [orderId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@index([orgId, status])
+  @@map("invoices")
+}
+
+model FinancialReport {
+  id            String    @id @default(cuid())
+  type          String
+  periodStart   DateTime
+  periodEnd     DateTime
+  dataJson      Json
+  pdfUrl        String?
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@map("financial_reports")
+}
+
+model LoanReadinessScore {
+  id            String    @id @default(cuid())
+  score         Int
+  breakdown     Json
+  auditTrail    Json
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@map("loan_readiness_scores")
+}
+
+model ChatHistory {
+  id            String    @id @default(cuid())
+  role          String
+  content       String
+  metadata      Json?
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@index([orgId, userId, createdAt])
+  @@map("chat_histories")
+}
+
+model Insight {
+  id            String    @id @default(cuid())
+  type          String
+  title         String
+  body          String
+  priority      String    @default("medium")
+  isRead        Boolean   @default(false)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@index([orgId, isRead])
+  @@map("insights")
+}
+
+model CommunityPost {
+  id            String    @id @default(cuid())
+  title         String
+  body          String
+  category      String
+  isModerated   Boolean   @default(false)
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+  createdAt     DateTime  @default(now())
+
+  @@map("community_posts")
+}
+
+model Benchmark {
+  id            String    @id @default(cuid())
+  industry      OrgIndustry
+  region        String?
+  metric        String
+  value         Float
+  sampleSize    Int
+  periodStart   DateTime
+  periodEnd     DateTime
+  createdAt     DateTime  @default(now())
+
+  @@index([industry, region, metric])
+  @@map("benchmarks")
+}
+
+model Streak {
+  id            String    @id @default(cuid())
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  lastActiveDate DateTime?
+  totalBadges   Int       @default(0)
+  badgesJson    Json      @default("[]")
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  orgId         String
+  org           Organization @relation(fields: [orgId], references: [id])
+
+  @@unique([userId, orgId])
+  @@map("streaks")
+}
+
+model SeasonalEvent {
+  id            String    @id @default(cuid())
+  name          String
+  crop          String
+  region        String?
+  startMonth    Int
+  endMonth      Int
+  description   String?
+  advice        String?
+
+  @@map("seasonal_events")
+}
