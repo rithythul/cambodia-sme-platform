@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "SME Platform",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "search": "Search"
+  },
+  "nav": {
+    "home": "Home",
+    "business": "Business",
+    "ai": "AI Assistant",
+    "community": "Community",
+    "more": "More"
+  },
+  "auth": {
+    "login": "Log In",
+    "signup": "Sign Up",
+    "loginDescription": "Sign in with your KOOMPI ID to manage your business",
+    "loginWithKID": "Sign in with KOOMPI ID",
+    "logout": "Log Out"
+  },
+  "dashboard": {
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "urgentActions": "Needs Attention",
+    "keyMetrics": "Today's Numbers",
+    "discover": "Insights"
+  },
+  "empty": {
+    "transactions": "Log your first sale! Try saying 'sold 10kg rice'",
+    "inventory": "Add your first product. Start with what you sell most.",
+    "suppliers": "Add your first supplier. Who do you buy from most?",
+    "invoices": "Create your first invoice. Get paid faster with KHQR.",
+    "reports": "Need 1 month of data for your first report. Keep logging!",
+    "loanScore": "Log 3 months of transactions to see your loan readiness score.",
+    "community": "Be the first to share a tip!"
+  }
+}
