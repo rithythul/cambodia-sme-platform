@@ -136,5 +136,31 @@
     "downloadPdf": "Download PDF",
     "sendInvoice": "Send Invoice",
     "markPaid": "Mark as Paid"
+  },
+  "ai": {
+    "title": "AI Assistant",
+    "placeholder": "Ask about your business...",
+    "send": "Send",
+    "greeting": "Hello! I'm your business assistant.",
+    "suggestions": {
+      "spending": "How much did I spend this month?",
+      "profit": "What's my profit margin?",
+      "stock": "Which products are low stock?"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "business": "Business",
+    "language": "Language",
+    "notifications": "Notifications"
+  },
+  "onboarding": {
+    "title": "Welcome",
+    "subtitle": "Let's set up your business",
+    "businessName": "Business Name",
+    "industry": "What type of business?",
+    "currency": "Primary Currency",
+    "getStarted": "Get Started"
   }
 }
