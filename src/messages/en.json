@@ -48,7 +48,10 @@
     "title": "Business",
     "transactions": "Transactions",
     "inventory": "Inventory",
-    "processing": "Processing"
+    "processing": "Processing",
+    "contacts": "Contacts",
+    "orders": "Orders",
+    "invoices": "Invoices"
   },
   "transactions": {
     "title": "Transactions",
@@ -117,5 +120,21 @@
     "fulfilled": "Fulfilled",
     "cancelled": "Cancelled",
     "addItem": "Add Item"
+  },
+  "invoices": {
+    "title": "Invoices",
+    "newInvoice": "New Invoice",
+    "invoiceNumber": "Invoice #",
+    "contact": "Contact",
+    "status": "Status",
+    "draft": "Draft",
+    "sent": "Sent",
+    "paid": "Paid",
+    "overdue": "Overdue",
+    "dueDate": "Due Date",
+    "total": "Total",
+    "downloadPdf": "Download PDF",
+    "sendInvoice": "Send Invoice",
+    "markPaid": "Mark as Paid"
   }
 }

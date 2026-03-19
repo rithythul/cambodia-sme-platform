@@ -26,6 +26,21 @@ export default async function BusinessPage({
       title: t('processing'),
       description: 'Log processing batches and conversions',
     },
+    {
+      href: `/${locale}/business/contacts`,
+      title: t('contacts'),
+      description: 'Suppliers, buyers, and partners',
+    },
+    {
+      href: `/${locale}/business/orders`,
+      title: t('orders'),
+      description: 'Purchase and sales orders',
+    },
+    {
+      href: `/${locale}/business/invoices`,
+      title: t('invoices'),
+      description: 'Create and send invoices',
+    },
   ]
 
   return (

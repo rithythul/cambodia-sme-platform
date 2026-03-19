@@ -117,5 +117,21 @@
     "fulfilled": "បានបំពេញ",
     "cancelled": "បានលុបចោល",
     "addItem": "បន្ថែមមុខទំនិញ"
+  },
+  "invoices": {
+    "title": "វិក្កយបត្រ",
+    "newInvoice": "វិក្កយបត្រថ្មី",
+    "invoiceNumber": "លេខវិក្កយបត្រ",
+    "contact": "ទំនាក់ទំនង",
+    "status": "ស្ថានភាព",
+    "draft": "ព្រាង",
+    "sent": "បានផ្ញើ",
+    "paid": "បានបង់",
+    "overdue": "ហួសកាលកំណត់",
+    "dueDate": "កាលបរិច្ឆេទកំណត់",
+    "total": "សរុប",
+    "downloadPdf": "ទាញយក PDF",
+    "sendInvoice": "ផ្ញើវិក្កយបត្រ",
+    "markPaid": "សម្គាល់ថាបានបង់"
   }
 }

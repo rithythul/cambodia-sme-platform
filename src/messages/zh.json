@@ -117,5 +117,21 @@
     "fulfilled": "已完成",
     "cancelled": "已取消",
     "addItem": "添加项目"
+  },
+  "invoices": {
+    "title": "发票",
+    "newInvoice": "新发票",
+    "invoiceNumber": "发票号码",
+    "contact": "联系人",
+    "status": "状态",
+    "draft": "草稿",
+    "sent": "已发送",
+    "paid": "已付款",
+    "overdue": "逾期",
+    "dueDate": "到期日期",
+    "total": "总计",
+    "downloadPdf": "下载PDF",
+    "sendInvoice": "发送发票",
+    "markPaid": "标记为已付款"
   }
 }
